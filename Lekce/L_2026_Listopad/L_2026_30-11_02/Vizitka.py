@@ -1,0 +1,22 @@
+jmeno = input("Zadejte jmeno:").strip()
+prijmeni = input("Zadejte příjmení:").strip()
+trida = input("Zadejte třídu:").strip().upper()
+
+cele_jmeno = f"{jmeno} {prijmeni}".upper()
+login = (prijmeni.lower()) + (jmeno.lower())
+
+print(login)
+email = (login) + ("@email.com")
+pocet_pismen = len(jmeno) + len(prijmeni)
+
+cara = "=" * 40
+
+print("\n" + cara)
+print(f"{'SKOLNI VIZITKA': ^40}")
+print(cara)
+print(f"{'Jméno a příjmení:':<20}{cele_jmeno}")
+print(f"{'Třída:':<20}{trida}")
+print(f"{'Login:':<20}{login}")
+print(f"{'Email:':<20}{email}")
+print(f"{'Počet písmen:':<20}{pocet_pismen}")
+print(cara)
