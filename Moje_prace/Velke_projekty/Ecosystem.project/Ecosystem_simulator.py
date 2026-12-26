@@ -11,7 +11,6 @@ options = ["good weather", "drought", "cold winter"]
 
 def apply_weather():
     global season
-    global vegetation
     global weather
 
     weather = input("Choose a weather between Good weather/Drought/Cold winter:").lower()
@@ -110,8 +109,7 @@ def update_ecosystem():
     for animal in animals:
         if animal[1] < 0:
             animal[1] = 0
-
-    for animal in animals:
+            
         if animal[1] == 0:
             print(f"Game over! All {animal[0].lower()} died!")
             exit()

@@ -1,48 +1,48 @@
-jmena = ["Petr", "Tomáš", "Klára"]
+names = ["Peter", "Thomas", "Clara"]
 
-jmena.insert(1, "Anna")
+names.insert(1, "Anna")
 
-print(jmena)
-
-print("======================")
-
-zvirata = ["pes", "kočka"]
-nova_zvirata = ["králík", "had", "kůň"]
-
-zvirata.extend(nova_zvirata)
-print(zvirata)
+print(names)
 
 print("======================")
 
-hry = ["Minecraft", "Terraria", "Roblox", "Portal", "Subnautica"]
+animals = ["dog", "cat"]
+new_animals = ["rabbit", "snake", "horse"]
 
-hry.remove("Roblox")
-
-posledni_polozka = hry.pop(1)
-
-print(hry)
-print(posledni_polozka) # tam záelží kterou myslíš ale hádám že jsi myslel tu kterou jsem měl uložit.
+animals.extend(new_animals)
+print(animals)
 
 print("======================")
 
-nakup = ["mléko", "chléb", "sýr", "jablka", "máslo"]
+games = ["Minecraft", "Terraria", "Roblox", "Portal", "Subnautica"]
 
-print("Tu je nákupní seznam:", nakup)
+games.remove("Roblox")
+
+last_item = games.pop(1)
+
+print(games)
+print(last_item) # it depends which one you mean there but I guess you meant the one I was supposed to save.
+
+print("======================")
+
+shopping = ["milk", "bread", "cheese", "apples", "butter"]
+
+print("Here is the shopping list:", shopping)
 
  
-otazka_1 = input("Pokud chceš cokoliv odstrnit jen napiš co (nebo napiš 'nic'):")
-otazka_2 = input("Pokud chceš cokoliv přidat napiš co (nebo napiš 'nic'):")
+question_1 = input("If you want to remove anything just write what (or write 'nothing'):")
+question_2 = input("If you want to add anything write what (or write 'nothing'):")
 
-if otazka_1 == "nic":
+if question_1 == "nothing":
 
-    if otazka_1 not in nakup:
-        print("Nelze odstranit věc která není v seznamu.")
+    if question_1 not in shopping:
+        print("Cannot remove an item that is not in the list.")
 
-    elif otazka_1 in nakup:
-        nakup.remove(otazka_1)
+    elif question_1 in shopping:
+        shopping.remove(question_1)
 
 
-if otazka_2 != 'nic':
-    nakup.append(otazka_2)
+if question_2 != 'nothing':
+    shopping.append(question_2)
 
-print(nakup)
+print(shopping)
