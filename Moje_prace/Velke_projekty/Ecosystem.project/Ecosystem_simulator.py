@@ -4,35 +4,31 @@ animals = [
     ["Deer", 15]
 ]
 
-
 season = 0
-vegetation = 50
+vegetation = 60
+weather = ""
 options = ["good weather", "drought", "cold winter"]
 
-def apply_weather():
-    global season
-    global weather
 
-    weather = input("Choose a weather between Good weather/Drought/Cold winter:").lower()
+def apply_weather():
+    global season, vegetation, weather
+
+    weather = input("Choose a weather between Good weather/Drought/Cold winter: ").strip().lower()
     season += 1
 
     if weather in options:
-
         if weather == options[0]:
-
-            vegetation += 10
+            vegetation += 20
             animals[0][1] += 4
             animals[1][1] += 1
-            animals[2][1] += 3 
-
+            animals[2][1] += 3
         elif weather == options[1]:
-            vegetation -= 15
+            vegetation -= 20
             animals[0][1] -= 5
             animals[1][1] -= 2
             animals[2][1] -= 4
-
         elif weather == options[2]:
-            vegetation -= 5
+            vegetation -= 10
             animals[0][1] -= 3
             animals[1][1] -= 2
             animals[2][1] -= 2
@@ -40,19 +36,15 @@ def apply_weather():
         print("Incorrect weather!")
         exit()
 
-
     if vegetation > 60:
         animals[0][1] += 1
         animals[2][1] += 1
-
     elif vegetation < 20:
         animals[0][1] -= 2
         animals[2][1] -= 2
 
-
     if animals[0][1] >= 25:
         animals[1][1] += 2
-
     elif animals[0][1] >= 10:
         animals[1][1] += 1
     else:
@@ -66,8 +58,7 @@ def calculate_population():
     return total
 
 
-def show_ecosystem():
-
+def show_ecosystem(game_over_message=None):
     print('')
     print(f"=========== SEASON {season} ===========")
     print('')
@@ -83,15 +74,15 @@ def show_ecosystem():
     print(f"Vegetation: {vegetation} / 100")
     print('')
     print(f"Total animal population: {calculate_population()}")
-    print(f"Largest animal species:", *find_largest_species())
+    print("Largest animal species:", *find_largest_species())
     print('')
 
-    if season == 6:
+    if game_over_message is None and season == 6:
         print("Ecosystem final status:", final_report())
 
 
 def find_largest_species():
-    largest_species = animals[2]
+    largest_species = animals[0]
     for animal in animals:
         if animal[1] > largest_species[1]:
             largest_species = animal
@@ -103,16 +94,20 @@ def update_ecosystem():
 
     if vegetation < 0:
         vegetation = 0
-    elif vegetation > 100:
+        return "Game over! Vegetation is too unstable!"
+
+    if vegetation > 100:
         vegetation = 100
+        return "Game over! You didn't manage to keep your vegetation balanced!"
 
     for animal in animals:
         if animal[1] < 0:
             animal[1] = 0
-            
+
         if animal[1] == 0:
-            print(f"Game over! All {animal[0].lower()} died!")
-            exit()
+            return f"Game over! All {animal[0].lower()} died!"
+
+    return None
 
 
 def final_report():
@@ -120,18 +115,21 @@ def final_report():
 
     if vegetation >= 50 and population >= 50:
         return "Healthy ecosystem"
-
-    elif population >= 25:
+    elif vegetation >= 20 and population >= 25:
         return "Unstable ecosystem"
-
     else:
         return "Critical ecosystem"
 
 
 while season != 6:
-
     apply_weather()
-    update_ecosystem()
-    show_ecosystem()
+    game_over_message = update_ecosystem()
+    show_ecosystem(game_over_message)
 
-#If you need help understanding the code, take a look at the `project.md` file, where the code is explained in more detail.
+    if game_over_message is not None:
+        print(game_over_message)
+        print('')
+        print("Ecosystem final status:", final_report())
+        break
+
+#If you need help understanding the code, take a look at the `Project.md` file, where the code is explained in more detail.

@@ -16,26 +16,26 @@ The simulation starts with three animal species:
 | Foxes 🦊 | 8 |
 | Deer 🦌 | 15 |
 
-**Starting vegetation:** 50 / 100
+**Starting vegetation:** 60 / 100
 
 ## ☀️ Weather Conditions
 
 The user can choose between three weather conditions:
 
 **Good Weather**
-- Vegetation increases by 10.
+- Vegetation increases by 20.
 - Rabbits increase by 4.
 - Foxes increase by 1.
 - Deer increase by 3.
 
 **Drought**
-- Vegetation decreases by 15.
+- Vegetation decreases by 20.
 - Rabbits decrease by 5.
 - Foxes decrease by 2.
 - Deer decrease by 4.
 
 **Cold Winter**
-- Vegetation decreases by 5.
+- Vegetation decreases by 10.
 - Rabbits decrease by 3.
 - Foxes decrease by 2.
 - Deer decrease by 2.
@@ -46,35 +46,35 @@ The user can choose between three weather conditions:
 - Asks the user to choose the weather.
 - Updates the season.
 - Changes vegetation and animal populations.
-- Applies additional population changes.
+- Applies additional population changes based on vegetation and rabbit population.
 
 **`calculate_population()`**
 - Calculates the total population of all animal species.
 
-**`show_ecosystem()`**
+**`show_ecosystem(game_over_message=None)`**
 - Displays the current season and weather.
 - Shows animal populations and vegetation.
 - Displays the total population and largest species.
-- Shows the final report after six seasons.
+- Shows the final report after six seasons if no early game over occurred.
 
 **`find_largest_species()`**
 - Finds the animal species with the highest population.
 
 **`update_ecosystem()`**
-- Keeps vegetation between 0 and 100.
+- Clamps vegetation to 0 or 100 and returns a game-over message if it goes out of bounds.
 - Prevents animal populations from becoming negative.
-- Ends the simulation if a species becomes extinct.
+- Returns a game-over message if any species reaches zero.
 
 **`final_report()`**
-- Evaluates the ecosystem after six seasons.
+- Evaluates the ecosystem at the end of the simulation or upon game over.
 
 ## 📊 Ecosystem Status
 
 The simulation can end with three possible results:
 
 - 🟢 **Healthy Ecosystem** – Vegetation is at least 50 and animal population is at least 50.
-- 🟡 **Unstable Ecosystem** – Animal population is at least 25.
-- 🔴 **Critical Ecosystem** – Animal population is below 25.
+- 🟡 **Unstable Ecosystem** – Vegetation is at least 20 and animal population is at least 25.
+- 🔴 **Critical Ecosystem** – Any other case (low vegetation below 20 or animal population below 25).
 
 ## 🎮 How to Play
 
@@ -84,7 +84,7 @@ The simulation can end with three possible results:
 4. Repeat for six seasons.
 5. Check the final ecosystem status.
 
-**Note:** The simulation ends immediately if any animal species reaches zero.
+**Note:** The simulation ends if any animal species reaches zero or if vegetation drops below 0 or exceeds 100.
 
 ## 🎯 Project Goal
 
